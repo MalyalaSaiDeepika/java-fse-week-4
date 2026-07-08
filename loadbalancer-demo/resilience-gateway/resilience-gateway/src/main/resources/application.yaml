@@ -1,0 +1,22 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: resilience-gateway
+
+  cloud:
+    gateway:
+      routes:
+        - id: demo_route
+          uri: https://httpbin.org
+          predicates:
+            - Path=/api/**
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      demoCircuitBreaker:
+        registerHealthIndicator: true
+        slidingWindowSize: 10
+        failureRateThreshold: 50
